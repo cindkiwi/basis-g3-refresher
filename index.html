@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,7 +69,7 @@
       justify-content: center;
       flex-wrap: wrap;
     }
-    /* 词性练习下划线高亮样式 */
+    /* 语境词汇下划线高亮样式 */
     .definition u {
       text-decoration: underline;
       text-decoration-thickness: 3px;
@@ -152,279 +153,247 @@
   <div id="status" class="status-text">就绪：点击“开启语音自动复习”或点击“上一题/下一题”翻页。</div>
 
   <script>
-    // 最新定制 BASIS G3 车上复习词库与题库
+    // 最新定制 BASIS G3 车上语境词汇理解题库 (30个核心词)
     const flashcards = [
-      // 1. 英语词性基础概念 (Parts of Speech Definitions)
       {
         category: "English",
-        term: "Noun",
-        question: "What is a noun?",
-        answer: "A noun is a word that names a person, place, thing, or idea.",
-        example: "Teacher, school, pencil, and happiness are nouns."
-      },
-      {
-        category: "English",
-        term: "Verb",
-        question: "What is a verb?",
-        answer: "A verb is a word that shows an action or a state of being.",
-        example: "Run, jump, think, and is are verbs."
+        term: "Fragrant",
+        question: "What does the underlined word mean? The garden was filled with <u>fragrant</u> roses after the rain.",
+        speechQuestion: "What does the word 'fragrant' mean in this sentence? The garden was filled with fragrant roses after the rain.",
+        answer: "Having a pleasant or sweet smell.",
+        example: "Context clue: Roses after the rain usually smell sweet and pleasant."
       },
       {
         category: "English",
-        term: "Adjective",
-        question: "What is an adjective?",
-        answer: "An adjective is a word that describes or modifies a noun or pronoun.",
-        example: "The fluffy, white dog barked loudly."
-      },
-      {
-        category: "English",
-        term: "Adverb",
-        question: "What is an adverb?",
-        answer: "An adverb is a word that describes a verb, an adjective, or another adverb, often ending in '-ly'.",
-        example: "She ran quickly to catch the bus."
-      },
-      {
-        category: "English",
-        term: "Pronoun",
-        question: "What is a pronoun?",
-        answer: "A pronoun is a word that takes the place of one or more nouns.",
-        example: "He, she, it, they, and we are pronouns."
-      },
-
-      // 2. G3 级别词性实战练习题 (下划线辨析: Noun, Verb, Adjective, Adverb, Pronoun)
-      {
-        category: "English",
-        term: "Part of Speech #1",
-        question: "Identify the part of speech of the underlined word: The <u>brave</u> knight protected the castle.",
-        speechQuestion: "Identify the part of speech of the word 'brave' in the sentence: The brave knight protected the castle.",
-        answer: "Adjective. 'Brave' describes the noun 'knight'.",
-        example: "What kind of knight? A brave knight."
-      },
-      {
-        category: "English",
-        term: "Part of Speech #2",
-        question: "Identify the part of speech of the underlined word: The cheetah sprinted <u>swiftly</u> across the grass.",
-        speechQuestion: "Identify the part of speech of the word 'swiftly' in the sentence: The cheetah sprinted swiftly across the grass.",
-        answer: "Adverb. 'Swiftly' describes how the cheetah sprinted.",
-        example: "Adverbs often tell how, when, or where an action happens."
-      },
-      {
-        category: "English",
-        term: "Part of Speech #3",
-        question: "Identify the part of speech of the underlined word: <u>They</u> visited the science museum yesterday.",
-        speechQuestion: "Identify the part of speech of the word 'They' in the sentence: They visited the science museum yesterday.",
-        answer: "Pronoun. 'They' takes the place of the people who visited.",
-        example: "Instead of repeating names, we use the pronoun 'they'."
-      },
-      {
-        category: "English",
-        term: "Part of Speech #4",
-        question: "Identify the part of speech of the underlined word: Heavy <u>rain</u> fell all night long.",
-        speechQuestion: "Identify the part of speech of the word 'rain' in the sentence: Heavy rain fell all night long.",
-        answer: "Noun. Here, 'rain' is a thing described by the adjective 'heavy'.",
-        example: "Tip: Words like 'rain' can be a noun or a verb depending on how they are used!"
-      },
-      {
-        category: "English",
-        term: "Part of Speech #5",
-        question: "Identify the part of speech of the underlined word: The students <u>solved</u> the tricky math puzzle.",
-        speechQuestion: "Identify the part of speech of the word 'solved' in the sentence: The students solved the tricky math puzzle.",
-        answer: "Verb. 'Solved' shows the action that the students did.",
-        example: "Action verbs tell what the subject is doing."
-      },
-      {
-        category: "English",
-        term: "Part of Speech #6",
-        question: "Identify the part of speech of the underlined word: Please put your backpack beside <u>her</u>.",
-        speechQuestion: "Identify the part of speech of the word 'her' in the sentence: Please put your backpack beside her.",
-        answer: "Pronoun. 'Her' replaces a girl's or woman's name.",
-        example: "Me, him, her, us, and them are object pronouns."
-      },
-      {
-        category: "English",
-        term: "Part of Speech #7",
-        question: "Identify the part of speech of the underlined word: The turtle walked <u>slowly</u> toward the pond.",
-        speechQuestion: "Identify the part of speech of the word 'slowly' in the sentence: The turtle walked slowly toward the pond.",
-        answer: "Adverb. 'Slowly' modifies the verb 'walked'.",
-        example: "How did the turtle walk? Slowly."
-      },
-      {
-        category: "English",
-        term: "Part of Speech #8",
-        question: "Identify the part of speech of the underlined word: Grandma enjoys a <u>daily</u> walk in the park.",
-        speechQuestion: "Identify the part of speech of the word 'daily' in the sentence: Grandma enjoys a daily walk in the park.",
-        answer: "Adjective. Even though 'daily' ends in '-ly', here it describes the noun 'walk'.",
-        example: "What kind of walk? A daily walk."
-      },
-      {
-        category: "English",
-        term: "Part of Speech #9",
-        question: "Identify the part of speech of the underlined word: Our new neighbor is a very <u>friendly</u> person.",
-        speechQuestion: "Identify the part of speech of the word 'friendly' in the sentence: Our new neighbor is a very friendly person.",
-        answer: "Adjective. 'Friendly' ends in '-ly', but it describes the noun 'person'.",
-        example: "Friendly, lovely, and silly are adjectives, not adverbs!"
-      },
-      {
-        category: "English",
-        term: "Part of Speech #10",
-        question: "Identify the part of speech of the underlined word: She picked a bouquet of <u>lovely</u> flowers.",
-        speechQuestion: "Identify the part of speech of the word 'lovely' in the sentence: She picked a bouquet of lovely flowers.",
-        answer: "Adjective. 'Lovely' describes the noun 'flowers'.",
-        example: "Not every word ending in '-ly' is an adverb."
-      },
-      {
-        category: "English",
-        term: "Part of Speech #11",
-        question: "Identify the part of speech of the underlined word: The clown made a <u>silly</u> face to make us laugh.",
-        speechQuestion: "Identify the part of speech of the word 'silly' in the sentence: The clown made a silly face to make us laugh.",
-        answer: "Adjective. 'Silly' describes the noun 'face'.",
-        example: "What kind of face? A silly face."
-      },
-
-      // 3. 数学平方与圆、几何核心概念
-      {
-        category: "Math",
-        term: "Square a Number",
-        question: "What does it mean to square a number?",
-        answer: "To square a number means to multiply that number by itself.",
-        example: "To square 4, calculate 4 times 4, which equals 16."
-      },
-      {
-        category: "Math",
-        term: "Perfect Square",
-        question: "What is a perfect square?",
-        answer: "A number that is the product of a whole number multiplied by itself.",
-        example: "9, 16, 25, and 36 are perfect squares."
-      },
-      {
-        category: "Math",
-        term: "Radius",
-        question: "What is the radius of a circle?",
-        answer: "A line segment from the center of a circle to any point on its boundary.",
-        example: "The radius is always half the length of the diameter."
-      },
-      {
-        category: "Math",
-        term: "Diameter",
-        question: "What is the diameter of a circle?",
-        answer: "A line segment that passes through the center of a circle and connects two points on its boundary.",
-        example: "The diameter cuts a circle into two equal halves."
-      },
-      {
-        category: "Math",
-        term: "Endpoints",
-        question: "What are endpoints?",
-        answer: "Points at which a line segment or a ray ends.",
-        example: "A line segment has two endpoints, while a ray has one."
-      },
-      {
-        category: "Math",
-        term: "Vertex",
-        question: "What is a vertex?",
-        answer: "The point where two line segments, rays, or sides meet to form an angle.",
-        example: "The corner where two sides of a triangle meet is a vertex."
-      },
-      {
-        category: "Math",
-        term: "Parallel Lines",
-        question: "What are parallel lines?",
-        answer: "Lines that go in the same direction and stay the same distance apart without ever crossing.",
-        example: "Train tracks are parallel lines."
-      },
-      {
-        category: "Math",
-        term: "Intersecting Rays",
-        question: "What are intersecting rays?",
-        answer: "Two rays that cross or meet at a single common point.",
-        example: "Two rays sharing a common endpoint form an angle."
-      },
-      {
-        category: "Math",
-        term: "Perpendicular Line Segments",
-        question: "What are perpendicular line segments?",
-        answer: "Line segments that meet or cross to form square corners, or 90-degree right angles.",
-        example: "Adjacent sides of a rectangle are perpendicular line segments."
-      },
-
-      // 4. 乘法表、三大性质与估算思维
-      {
-        category: "Thinking",
-        term: "Reasonable Estimate",
-        question: "What is a reasonable estimate?",
-        answer: "An educated guess close to the exact answer, found by rounding numbers to make math easier.",
-        example: "Rounding $48 to $50 gives a reasonable estimate."
+        term: "Emerald",
+        question: "What does the underlined word mean? The queen wore a shiny <u>emerald</u> ring on her finger.",
+        speechQuestion: "What does the word 'emerald' mean in this sentence? The queen wore a shiny emerald ring on her finger.",
+        answer: "A bright green precious gemstone, or a bright green color.",
+        example: "Context clue: A shiny ring worn by a queen often holds a precious green jewel."
       },
       {
         category: "Thinking",
-        term: "Multiplication Table",
-        question: "What is a multiplication table?",
-        answer: "A grid or chart showing the products of pairs of numbers multiplied together.",
-        example: "Find 6 times 7 by finding where row 6 and column 7 meet."
+        term: "Religion",
+        question: "What does the underlined word mean? People around the world practice different types of <u>religion</u> and share unique traditions.",
+        speechQuestion: "What does the word 'religion' mean in this sentence? People around the world practice different types of religion and share unique traditions.",
+        answer: "A system of faith, beliefs, and worship shared by a group of people.",
+        example: "Context clue: Connected to beliefs and traditions practiced by communities."
+      },
+      {
+        category: "English",
+        term: "Victory",
+        question: "What does the underlined word mean? Our soccer team celebrated their big <u>victory</u> after scoring the final goal.",
+        speechQuestion: "What does the word 'victory' mean in this sentence? Our soccer team celebrated their big victory after scoring the final goal.",
+        answer: "Success in winning a game, battle, or competition.",
+        example: "Context clue: Scoring the final goal and celebrating means they won the match."
+      },
+      {
+        category: "English",
+        term: "Scholarship",
+        question: "What does the underlined word mean? Because she studied so hard, Maya won a <u>scholarship</u> to help pay for college.",
+        speechQuestion: "What does the word 'scholarship' mean in this sentence? Because she studied so hard, Maya won a scholarship to help pay for college.",
+        answer: "Money given to a student to help pay for their education, usually earned through good grades or talent.",
+        example: "Context clue: Studying hard and getting money to pay for school."
       },
       {
         category: "Thinking",
-        term: "Properties of Multiplication",
-        question: "What are the three core properties of multiplication?",
-        answer: "The Commutative Property, the Identity Property, and the Zero Property.",
-        example: "Knowing these properties helps simplify mental math."
+        term: "Discrimination",
+        question: "What does the underlined word mean? Good rules protect people from unfair <u>discrimination</u> based on how they look.",
+        speechQuestion: "What does the word 'discrimination' mean in this sentence? Good rules protect people from unfair discrimination based on how they look.",
+        answer: "Treating a person or group of people unfairly because they are different.",
+        example: "Context clue: Unfair treatment based on appearance."
       },
       {
         category: "Thinking",
-        term: "Commutative of Multiplication",
-        question: "What is the Commutative Property of multiplication?",
-        answer: "Changing the order of the factors does not change the product.",
-        example: "3 times 4 equals 4 times 3; both equal 12."
+        term: "Minority",
+        question: "What does the underlined word mean? Only a small <u>minority</u> of students voted for pizza, while most chose tacos.",
+        speechQuestion: "What does the word 'minority' mean in this sentence? Only a small minority of students voted for pizza, while most chose tacos.",
+        answer: "The smaller number or part of a group, less than half.",
+        example: "Context clue: Contrasted with 'most', showing a smaller group."
+      },
+      {
+        category: "English",
+        term: "Virtue",
+        question: "What does the underlined word mean? Honesty is an important <u>virtue</u> that makes people trust you.",
+        speechQuestion: "What does the word 'virtue' mean in this sentence? Honesty is an important virtue that makes people trust you.",
+        answer: "A good moral quality or behavior, such as honesty or kindness.",
+        example: "Context clue: Honesty is a good quality that builds trust."
+      },
+      {
+        category: "English",
+        term: "Loyalty",
+        question: "What does the underlined word mean? The dog showed great <u>loyalty</u> by waiting by the door for its owner every day.",
+        speechQuestion: "What does the word 'loyalty' mean in this sentence? The dog showed great loyalty by waiting by the door for its owner every day.",
+        answer: "A strong feeling of support, faithfulness, and devotion to someone.",
+        example: "Context clue: Always waiting faithfully for its owner."
+      },
+      {
+        category: "English",
+        term: "Spirit",
+        question: "What does the underlined word mean? Everyone showed great school <u>spirit</u> by wearing blue and cheering loudly.",
+        speechQuestion: "What does the word 'spirit' mean in this sentence? Everyone showed great school spirit by wearing blue and cheering loudly.",
+        answer: "Enthusiasm, energy, and pride shared by a group, or a person's inner mood.",
+        example: "Context clue: Wearing team colors and cheering loudly shows pride and energy."
+      },
+      {
+        category: "Math",
+        term: "Pure",
+        question: "What does the underlined word mean? This ring is made of <u>pure</u> gold, with no other metals mixed in.",
+        speechQuestion: "What does the word 'pure' mean in this sentence? This ring is made of pure gold, with no other metals mixed in.",
+        answer: "Clean and completely free from anything else mixed in.",
+        example: "Context clue: 'With no other metals mixed in' directly defines pure."
+      },
+      {
+        category: "Math",
+        term: "Reproduce",
+        question: "What does the underlined word mean? Frogs lay hundreds of eggs in the pond to <u>reproduce</u>.",
+        speechQuestion: "What does the word 'reproduce' mean in this sentence? Frogs lay hundreds of eggs in the pond to reproduce.",
+        answer: "To produce babies, young animals, or new plants of the same kind.",
+        example: "Context clue: Laying eggs creates new baby frogs."
+      },
+      {
+        category: "English",
+        term: "Teenager",
+        question: "What does the underlined word mean? Now that Leo is thirteen years old, he is officially a <u>teenager</u>.",
+        speechQuestion: "What does the word 'teenager' mean in this sentence? Now that Leo is thirteen years old, he is officially a teenager.",
+        answer: "A young person between the ages of 13 and 19.",
+        example: "Context clue: Turning thirteen years old marks the start of being a teenager."
+      },
+      {
+        category: "Math",
+        term: "Dandelion",
+        question: "What does the underlined word mean? She blew on the fluffy white <u>dandelion</u> and watched its seeds float away.",
+        speechQuestion: "What does the word 'dandelion' mean in this sentence? She blew on the fluffy white dandelion and watched its seeds float away.",
+        answer: "A common wild plant with bright yellow flowers that turn into fluffy white seed balls.",
+        example: "Context clue: Fluffy white plant whose seeds float in the wind."
+      },
+      {
+        category: "English",
+        term: "Prevent",
+        question: "What does the underlined word mean? Washing your hands with soap helps <u>prevent</u> you from getting sick.",
+        speechQuestion: "What does the word 'prevent' mean in this sentence? Washing your hands with soap helps prevent you from getting sick.",
+        answer: "To stop something from happening before it starts.",
+        example: "Context clue: Washing hands stops germs from making you sick."
+      },
+      {
+        category: "English",
+        term: "Compete",
+        question: "What does the underlined word mean? Runners from ten different schools will <u>compete</u> in the race tomorrow.",
+        speechQuestion: "What does the word 'compete' mean in this sentence? Runners from ten different schools will compete in the race tomorrow.",
+        answer: "To try to win or do better than others in a game, race, or test.",
+        example: "Context clue: Runners racing against each other to win."
+      },
+      {
+        category: "English",
+        term: "Competition",
+        question: "What does the underlined word mean? Leo practiced his piano piece every day to prepare for the music <u>competition</u>.",
+        speechQuestion: "What does the word 'competition' mean in this sentence? Leo practiced his piano piece every day to prepare for the music competition.",
+        answer: "An event or contest where people try to win against one another.",
+        example: "Context clue: Practicing hard to take part in a contest."
+      },
+      {
+        category: "Math",
+        term: "Disperse",
+        question: "What does the underlined word mean? Strong winds help <u>disperse</u> plant seeds far across the meadow.",
+        speechQuestion: "What does the word 'disperse' mean in this sentence? Strong winds help disperse plant seeds far across the meadow.",
+        answer: "To scatter or spread out over a wide area.",
+        example: "Context clue: Wind blowing seeds far across a wide field."
       },
       {
         category: "Thinking",
-        term: "Identity Property",
-        question: "What is the Identity Property of multiplication?",
-        answer: "Multiplying any number by 1 gives a product equal to that same number.",
-        example: "9 times 1 equals 9."
+        term: "Method",
+        question: "What does the underlined word mean? Using a number line is a helpful <u>method</u> for solving subtraction problems.",
+        speechQuestion: "What does the word 'method' mean in this sentence? Using a number line is a helpful method for solving subtraction problems.",
+        answer: "A planned way or step-by-step process of doing something.",
+        example: "Context clue: A specific way to solve math problems."
+      },
+      {
+        category: "Math",
+        term: "Excrete",
+        question: "What does the underlined word mean? Living animals must <u>excrete</u> waste from their bodies to stay healthy.",
+        speechQuestion: "What does the word 'excrete' mean in this sentence? Living animals must excrete waste from their bodies to stay healthy.",
+        answer: "To remove or pass waste matter out of a living body.",
+        example: "Context clue: Removing waste from the body."
+      },
+      {
+        category: "English",
+        term: "Experience",
+        question: "What does the underlined word mean? Camping under the stars for the first time was an unforgettable <u>experience</u>.",
+        speechQuestion: "What does the word 'experience' mean in this sentence? Camping under the stars for the first time was an unforgettable experience.",
+        answer: "An event or activity that you live through and learn or feel something from.",
+        example: "Context clue: Doing something memorable for the first time."
       },
       {
         category: "Thinking",
-        term: "Zero Property",
-        question: "What is the Zero Property of multiplication?",
-        answer: "Multiplying any number by 0 always results in a product of 0.",
-        example: "25 times 0 equals 0."
-      },
-
-      // 5. 英语修辞与比较级/最高级
-      {
-        category: "English",
-        term: "Alliteration",
-        question: "What is alliteration?",
-        answer: "The repetition of the same beginning consonant sound in words close together.",
-        example: "Silly snakes slither silently."
+        term: "Connection",
+        question: "What does the underlined word mean? Scientists found a clear <u>connection</u> between clean water and good health.",
+        speechQuestion: "What does the word 'connection' mean in this sentence? Scientists found a clear connection between clean water and good health.",
+        answer: "A link or relationship where two things are joined or affect each other.",
+        example: "Context clue: How two things are related to one another."
       },
       {
         category: "English",
-        term: "Assonance",
-        question: "What is assonance?",
-        answer: "The repetition of similar vowel sounds inside words that are close together.",
-        example: "The rain in Spain stays mainly in the plain."
+        term: "Advertise",
+        question: "What does the underlined word mean? The bakery put colorful posters in the window to <u>advertise</u> their fresh cupcakes.",
+        speechQuestion: "What does the word 'advertise' mean in this sentence? The bakery put colorful posters in the window to advertise their fresh cupcakes.",
+        answer: "To tell the public about a product or event to encourage people to buy or attend.",
+        example: "Context clue: Putting up posters so people notice and buy cupcakes."
+      },
+      {
+        category: "Thinking",
+        term: "Monument",
+        question: "What does the underlined word mean? The city built a tall stone <u>monument</u> to honor the brave heroes.",
+        speechQuestion: "What does the word 'monument' mean in this sentence? The city built a tall stone monument to honor the brave heroes.",
+        answer: "A statue, building, or structure built to remember a famous person or important event.",
+        example: "Context clue: A tall stone structure built to honor heroes."
+      },
+      {
+        category: "Math",
+        term: "Marine",
+        question: "What does the underlined word mean? Whales, dolphins, and sea turtles are all fascinating <u>marine</u> animals.",
+        speechQuestion: "What does the word 'marine' mean in this sentence? Whales, dolphins, and sea turtles are all fascinating marine animals.",
+        answer: "Relating to, found in, or living in the ocean or sea.",
+        example: "Context clue: Whales, dolphins, and sea turtles all live in the ocean."
+      },
+      {
+        category: "Math",
+        term: "Develop",
+        question: "What does the underlined word mean? With enough sunlight and water, a tiny seed will <u>develop</u> into a strong plant.",
+        speechQuestion: "What does the word 'develop' mean in this sentence? With enough sunlight and water, a tiny seed will develop into a strong plant.",
+        answer: "To grow, change, or become more advanced over time.",
+        example: "Context clue: A tiny seed growing into a full plant."
+      },
+      {
+        category: "Math",
+        term: "Erosion",
+        question: "What does the underlined word mean? Over many years, rushing river water caused <u>erosion</u> along the rocky canyon walls.",
+        speechQuestion: "What does the word 'erosion' mean in this sentence? Over many years, rushing river water caused erosion along the rocky canyon walls.",
+        answer: "The slow wearing away and carrying of rock or soil by wind, water, or ice.",
+        example: "Context clue: Moving water slowly wearing down canyon rocks."
+      },
+      {
+        category: "Math",
+        term: "Eruption",
+        question: "What does the underlined word mean? Smoke and hot lava shot into the sky during the volcanic <u>eruption</u>.",
+        speechQuestion: "What does the word 'eruption' mean in this sentence? Smoke and hot lava shot into the sky during the volcanic eruption.",
+        answer: "A sudden explosion or bursting out of lava, ash, and gases from a volcano.",
+        example: "Context clue: Smoke and hot lava bursting out of a volcano."
+      },
+      {
+        category: "Thinking",
+        term: "Addiction",
+        question: "What does the underlined word mean? Spending too many hours on video games can turn into an unhealthy <u>addiction</u> that is hard to stop.",
+        speechQuestion: "What does the word 'addiction' mean in this sentence? Spending too many hours on video games can turn into an unhealthy addiction that is hard to stop.",
+        answer: "A strong, unhealthy habit or need to keep doing something that is very difficult to control or quit.",
+        example: "Context clue: An unhealthy habit that is hard to stop."
       },
       {
         category: "English",
-        term: "Rhyme",
-        question: "What is rhyme?",
-        answer: "Words that have the same or similar ending sounds.",
-        example: "Star, car, far, and jar."
-      },
-      {
-        category: "English",
-        term: "Comparative",
-        question: "What is a comparative adjective or adverb?",
-        answer: "A word used to compare two things, often ending in '-er' or using the word 'more'.",
-        example: "Taller, faster, or more interesting."
-      },
-      {
-        category: "English",
-        term: "Superlative",
-        question: "What is a superlative adjective or adverb?",
-        answer: "A word used to compare three or more things to show the highest degree, often ending in '-est' or using 'most'.",
-        example: "Tallest, fastest, or most interesting."
+        term: "Emphasize",
+        question: "What does the underlined word mean? The teacher used a bright yellow marker to <u>emphasize</u> the most important words.",
+        speechQuestion: "What does the word 'emphasize' mean in this sentence? The teacher used a bright yellow marker to emphasize the most important words.",
+        answer: "To give special importance or attention to something so people notice it.",
+        example: "Context clue: Highlighting important words so they stand out."
       }
     ];
 
@@ -457,7 +426,7 @@
       
       const exampleEl = document.getElementById('example-text');
       if (item.example) {
-        exampleEl.innerText = `Example: ${item.example}`;
+        exampleEl.innerText = item.example;
         exampleEl.classList.remove('hidden');
       }
       document.getElementById('status').innerText = "已手动公布答案。";
@@ -519,7 +488,6 @@
       const item = flashcards[currentIndex];
       document.getElementById('status').innerText = "正在提问...";
 
-      // 若包含专用纯语音播报文本（避免读出 HTML 标签），优先使用 speechQuestion
       const spokenQ = item.speechQuestion ? item.speechQuestion : item.question.replace(/<[^>]*>/g, '');
 
       speakText(`Question ${currentIndex + 1}. ${spokenQ}`, () => {
@@ -532,13 +500,13 @@
           document.getElementById('definition-text').innerText = item.answer;
           const exampleEl = document.getElementById('example-text');
           if (item.example) {
-            exampleEl.innerText = `Example: ${item.example}`;
+            exampleEl.innerText = item.example;
             exampleEl.classList.remove('hidden');
           }
           document.getElementById('status').innerText = "公布正确答案...";
 
           let ansText = `Answer: ${item.answer}`;
-          if (item.example) ansText += ` Example: ${item.example}`;
+          if (item.example) ansText += ` ${item.example}`;
 
           speakText(ansText, () => {
             if (!isPlaying) return;
@@ -598,3 +566,4 @@
   </script>
 </body>
 </html>
+```
